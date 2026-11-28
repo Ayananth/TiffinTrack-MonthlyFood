@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Tiffin Track — Monthly food subscriptions{% endblock %}
+
+{% block content %}
+<section class="tt-hero">
+    <div class="container">
+        <h1 class="tt-hero-title">
+            Tiffin <span class="accent">Track</span>
+        </h1>
+        <p class="tt-hero-lead">
+            Browse kitchens near you and subscribe to monthly meals at a fixed price.
+            Home-style lunch and dinner, without the daily decision fatigue.
+        </p>
+        <form class="tt-search" action="#" method="get" role="search">
+            <input type="search" name="q" placeholder="Search by area, cuisine, or kitchen name" aria-label="Search kitchens">
+            <button type="submit" class="btn">Find kitchens</button>
+        </form>
+    </div>
+</section>
+
+<section id="restaurants" class="pb-5">
+    <div class="container">
+        <div class="tt-section-head">
+            <div>
+                <h2>Kitchens near you</h2>
+                <p>Dummy listings for monthly tiffin subscriptions</p>
+            </div>
+        </div>
+
+        <div class="tt-filters" id="plans">
+            <button type="button" class="tt-chip is-active">All</button>
+            <button type="button" class="tt-chip">Veg</button>
+            <button type="button" class="tt-chip">Non-veg</button>
+            <button type="button" class="tt-chip">Lunch only</button>
+            <button type="button" class="tt-chip">Under ₹3,000</button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="tt-card">
+                    <div class="tt-card-media" style="background-image: linear-gradient(135deg, #f4a261, #e76f51);">
+                        <span class="tt-badge">Lunch + Dinner</span>
+                    </div>
+                    <div class="tt-card-body">
+                        <div class="tt-card-top">
+                            <h3>Amma's Kitchen</h3>
+                            <span class="tt-rating">4.6</span>
+                        </div>
+                        <p class="tt-meta">South Indian · Indiranagar · 25–35 min</p>
+                        <div class="tt-price-row">
+                            <div class="tt-price">
+                                ₹2,799<span>/month</span>
+                                <small>Veg monthly plan · 2 meals/day</small>
+                            </div>
+                            <a href="#" class="tt-cta">View plan</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="tt-card">
+                    <div class="tt-card-media" style="background-image: linear-gradient(135deg, #2a9d8f, #264653);">
+                        <span class="tt-badge">Lunch only</span>
+                    </div>
+                    <div class="tt-card-body">
+                        <div class="tt-card-top">
+                            <h3>Green Bowl Co.</h3>
+                            <span class="tt-rating">4.4</span>
+                        </div>
+                        <p class="tt-meta">Healthy · Koramangala · 20–30 min</p>
+                        <div class="tt-price-row">
+                            <div class="tt-price">
+                                ₹2,199<span>/month</span>
+                                <small>Veg + salad add-on available</small>
+                            </div>
+                            <a href="#" class="tt-cta">View plan</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="tt-card">
+                    <div class="tt-card-media" style="background-image: linear-gradient(135deg, #e9c46a, #f4a261);">
+                        <span class="tt-badge">Non-veg available</span>
+                    </div>
+                    <div class="tt-card-body">
+                        <div class="tt-card-top">
+                            <h3>Spice Route Tiffin</h3>
+                            <span class="tt-rating">4.7</span>
+                        </div>
+                        <p class="tt-meta">North Indian · HSR Layout · 30–40 min</p>
+                        <div class="tt-price-row">
+                            <div class="tt-price">
+                                ₹3,499<span>/month</span>
+                                <small>Chicken / paneer rotation</small>
+                            </div>
+                            <a href="#" class="tt-cta">View plan</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="tt-card">
+                    <div class="tt-card-media" style="background-image: linear-gradient(135deg, #bc6c25, #dda15e);">
+                        <span class="tt-badge">Office lunch</span>
+                    </div>
+                    <div class="tt-card-body">
+                        <div class="tt-card-top">
+                            <h3>Desk Dabba</h3>
+                            <span class="tt-rating">4.3</span>
+                        </div>
+                        <p class="tt-meta">Mixed meals · Whitefield · 35–45 min</p>
+                        <div class="tt-price-row">
+                            <div class="tt-price">
+                                ₹1,999<span>/month</span>
+                                <small>Weekday lunch · Mon–Fri</small>
+                            </div>
+                            <a href="#" class="tt-cta">View plan</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="tt-card">
+                    <div class="tt-card-media" style="background-image: linear-gradient(135deg, #6d597a, #b56576);">
+                        <span class="tt-badge">Family pack</span>
+                    </div>
+                    <div class="tt-card-body">
+                        <div class="tt-card-top">
+                            <h3>HomePlate</h3>
+                            <span class="tt-rating">4.8</span>
+                        </div>
+                        <p class="tt-meta">Home-style · Jayanagar · 25–35 min</p>
+                        <div class="tt-price-row">
+                            <div class="tt-price">
+                                ₹4,299<span>/month</span>
+                                <small>2 people · lunch + dinner</small>
+                            </div>
+                            <a href="#" class="tt-cta">View plan</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="tt-card">
+                    <div class="tt-card-media" style="background-image: linear-gradient(135deg, #0077b6, #00b4d8);">
+                        <span class="tt-badge">Diet friendly</span>
+                    </div>
+                    <div class="tt-card-body">
+                        <div class="tt-card-top">
+                            <h3>LiteBite Kitchen</h3>
+                            <span class="tt-rating">4.5</span>
+                        </div>
+                        <p class="tt-meta">Low oil · Malleshwaram · 20–30 min</p>
+                        <div class="tt-price-row">
+                            <div class="tt-price">
+                                ₹2,599<span>/month</span>
+                                <small>Calorie-marked daily menu</small>
+                            </div>
+                            <a href="#" class="tt-cta">View plan</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
