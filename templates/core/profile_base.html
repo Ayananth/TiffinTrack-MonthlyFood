@@ -26,6 +26,7 @@
             <aside class="col-12 col-lg-3">
                 <nav class="tt-profile-nav" aria-label="Profile sections">
                     <a href="{% url 'profile' %}" class="tt-profile-nav-link{% if profile_section == 'dashboard' %} is-active{% endif %}">Dashboard</a>
+                    <a href="{% url 'profile_schedule' %}" class="tt-profile-nav-link{% if profile_section == 'schedule' %} is-active{% endif %}">Schedule</a>
                     <a href="{% url 'profile_info' %}" class="tt-profile-nav-link{% if profile_section == 'info' %} is-active{% endif %}">Account info</a>
                     <a href="{% url 'profile_wallet' %}" class="tt-profile-nav-link{% if profile_section == 'wallet' %} is-active{% endif %}">Wallet</a>
                     <a href="{% url 'profile_subscriptions' %}" class="tt-profile-nav-link{% if profile_section == 'subscriptions' %} is-active{% endif %}">Subscriptions</a>

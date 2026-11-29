@@ -19,4 +19,5 @@ urlpatterns = [
         views.profile_preferences,
         name="profile_preferences",
     ),
+    path("profile/schedule/", views.profile_schedule, name="profile_schedule"),
 ]

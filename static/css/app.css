@@ -933,6 +933,56 @@ a {
   border-top: 1px solid var(--tt-line);
 }
 
+.tt-date-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+
+.tt-date-chip {
+  flex: 0 0 auto;
+  min-width: 4.5rem;
+  text-align: center;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius);
+  background: #fff;
+  padding: 0.55rem 0.7rem;
+  color: var(--tt-ink);
+}
+
+.tt-date-chip strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.tt-date-chip span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--tt-muted);
+  margin-top: 0.15rem;
+}
+
+.tt-date-chip:hover {
+  border-color: var(--tt-accent);
+  color: var(--tt-ink);
+}
+
+.tt-date-chip.is-active {
+  border-color: var(--tt-accent);
+  background: #fff5f5;
+}
+
+.tt-date-chip.is-active span {
+  color: var(--tt-accent);
+}
+
+.schedule-meal-card.is-cancelled {
+  opacity: 0.72;
+  background: #f7f2ee;
+}
+
 @media (min-width: 992px) {
   .tt-profile-nav {
     flex-direction: column;

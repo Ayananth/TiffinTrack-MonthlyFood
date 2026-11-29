@@ -1,7 +1,7 @@
-from datetime import time
+from datetime import datetime, timedelta, time
 from zoneinfo import ZoneInfo
 
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.utils import timezone
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -88,6 +88,50 @@ def _todays_deliveries(now=None):
     return deliveries
 
 
+def _schedule_days(now=None, count=7):
+    """Next `count` calendar days starting tomorrow (IST)."""
+    now = now or timezone.now().astimezone(IST)
+    start = (now + timedelta(days=1)).date()
+    return [start + timedelta(days=i) for i in range(count)]
+
+
+def _refund_available_for_date(meal, delivery_date, now):
+    """Whether cancelling this meal on delivery_date still earns a refund."""
+    if meal["cutoff_previous_night"]:
+        cutoff_dt = datetime.combine(
+            delivery_date - timedelta(days=1),
+            time(21, 0),
+            tzinfo=IST,
+        )
+    else:
+        cutoff_dt = datetime.combine(
+            delivery_date,
+            meal["cancel_cutoff"],
+            tzinfo=IST,
+        )
+    return now < cutoff_dt
+
+
+def _meals_for_date(delivery_date, now=None):
+    now = now or timezone.now().astimezone(IST)
+    meals = []
+    refund_total = 0
+    for meal in ACTIVE_MEALS:
+        entry = dict(meal)
+        refund_ok = _refund_available_for_date(meal, delivery_date, now)
+        entry["refund_available"] = refund_ok
+        entry["can_cancel"] = True
+        if refund_ok:
+            entry["status"] = "scheduled"
+            entry["status_label"] = "Refund available"
+            refund_total += meal["refund"]
+        else:
+            entry["status"] = "past_cutoff"
+            entry["status_label"] = "No refund available"
+        meals.append(entry)
+    return meals, refund_total
+
+
 def home(request):
     return render(request, "core/home.html")
 
@@ -134,4 +178,43 @@ def profile_preferences(request):
         request,
         "core/profile_preferences.html",
         {"profile_section": "preferences"},
+    )
+
+
+def profile_schedule(request):
+    now = timezone.now().astimezone(IST)
+    days = _schedule_days(now)
+    selected = days[0]
+    date_param = request.GET.get("date")
+    if date_param:
+        try:
+            parsed = datetime.strptime(date_param, "%Y-%m-%d").date()
+            if parsed in days:
+                selected = parsed
+        except ValueError:
+            return redirect("profile_schedule")
+
+    meals, refund_total = _meals_for_date(selected, now)
+    day_options = [
+        {
+            "date": day,
+            "iso": day.isoformat(),
+            "label": day.strftime("%a"),
+            "sublabel": day.strftime("%d %b"),
+            "selected": day == selected,
+        }
+        for day in days
+    ]
+
+    return render(
+        request,
+        "core/profile_schedule.html",
+        {
+            "profile_section": "schedule",
+            "now": now,
+            "day_options": day_options,
+            "selected_date": selected,
+            "schedule_meals": meals,
+            "day_refund_total": refund_total,
+        },
     )

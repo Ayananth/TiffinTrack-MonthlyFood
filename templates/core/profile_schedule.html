@@ -1,0 +1,190 @@
+{% extends "core/profile_base.html" %}
+
+{% block title %}Schedule — TiffinTrack{% endblock %}
+
+{% block profile_breadcrumb %}
+<span>/</span>
+<span>Schedule</span>
+{% endblock %}
+
+{% block profile_content %}
+<section class="tt-panel">
+    <h2>Future schedule</h2>
+    <p class="tt-panel-lead">
+        Cancel meals for upcoming days (tomorrow onward). Refund applies only if you
+        cancel before each meal’s cut-off. Today’s meals stay on the
+        <a href="{% url 'profile' %}">dashboard</a>.
+    </p>
+
+    <div class="tt-date-chips" role="tablist" aria-label="Choose a future date">
+        {% for day in day_options %}
+        <a
+            href="{% url 'profile_schedule' %}?date={{ day.iso }}"
+            class="tt-date-chip{% if day.selected %} is-active{% endif %}"
+            {% if day.selected %}aria-current="date"{% endif %}
+        >
+            <strong>{{ day.label }}</strong>
+            <span>{{ day.sublabel }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="tt-panel" id="schedule-day">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h2 class="mb-1">{{ selected_date|date:"l, j M Y" }}</h2>
+            <p class="tt-panel-lead mb-0">
+                {% if day_refund_total %}
+                Cancelling eligible meals now would refund up to ₹{{ day_refund_total }} to wallet.
+                {% else %}
+                Cut-offs for this day have passed — cancel still works, but with no refund.
+                {% endif %}
+            </p>
+        </div>
+        <button
+            type="button"
+            class="btn tt-subscribe-btn"
+            id="cancel-day-btn"
+            data-refund="{{ day_refund_total }}"
+            data-date="{{ selected_date|date:'j M' }}"
+        >
+            Cancel all meals
+        </button>
+    </div>
+
+    {% for delivery in schedule_meals %}
+    <article class="tt-upcoming-card schedule-meal-card{% if not forloop.last %} mb-3{% endif %}">
+        <div class="tt-upcoming-top">
+            <div>
+                <p class="tt-detail-kicker mb-1">{{ delivery.meal }} · {{ delivery.window }}</p>
+                <h3 class="tt-upcoming-title">
+                    <a href="{% url 'restaurant_detail' delivery.kitchen_slug %}">{{ delivery.kitchen }}</a>
+                </h3>
+                <p class="tt-upcoming-item">{{ delivery.item }}</p>
+            </div>
+            {% if delivery.refund_available %}
+            <span class="tt-service-badge is-yes">Refund available</span>
+            {% else %}
+            <span class="tt-service-badge is-no">No refund available</span>
+            {% endif %}
+        </div>
+
+        <dl class="tt-info-grid">
+            <div>
+                <dt>Plan</dt>
+                <dd>{{ delivery.plan }}</dd>
+            </div>
+            <div>
+                <dt>Fulfillment</dt>
+                <dd>{{ delivery.fulfillment }}</dd>
+            </div>
+            <div>
+                <dt>Cancel cut-off</dt>
+                <dd>{{ delivery.cutoff_label }}</dd>
+            </div>
+            <div>
+                <dt>Refund amount</dt>
+                <dd>
+                    {% if delivery.refund_available %}
+                    ₹{{ delivery.refund }} to wallet
+                    {% else %}
+                    ₹0 (cut-off passed)
+                    {% endif %}
+                </dd>
+            </div>
+        </dl>
+
+        <div class="tt-upcoming-actions">
+            <button
+                type="button"
+                class="btn {% if delivery.refund_available %}tt-subscribe-btn{% else %}btn-outline-secondary{% endif %} cancel-schedule-meal-btn"
+                data-meal="{{ delivery.meal }}"
+                data-refund="{{ delivery.refund }}"
+                data-refund-available="{{ delivery.refund_available|yesno:'true,false' }}"
+            >
+                Cancel {{ delivery.meal|lower }}
+            </button>
+            <p class="tt-picker-hint cancel-schedule-msg" hidden></p>
+        </div>
+    </article>
+    {% endfor %}
+
+    <p class="tt-picker-hint mt-3" id="cancel-day-msg" hidden></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  function markCardCancelled(card, text) {
+    if (!card) return;
+    card.classList.add("is-cancelled");
+    const btn = card.querySelector(".cancel-schedule-meal-btn");
+    const msg = card.querySelector(".cancel-schedule-msg");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = text;
+    }
+    if (msg) {
+      msg.hidden = false;
+      msg.textContent = text;
+    }
+  }
+
+  document.querySelectorAll(".cancel-schedule-meal-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const meal = btn.dataset.meal;
+      const refund = btn.dataset.refund;
+      const refundOk = btn.dataset.refundAvailable === "true";
+      const prompt = refundOk
+        ? "Cancel " + meal.toLowerCase() + " and refund ₹" + refund + " to your wallet?"
+        : "Cancel " + meal.toLowerCase() + " with no refund? The cut-off has passed.";
+      if (!window.confirm(prompt)) return;
+
+      const card = btn.closest(".schedule-meal-card");
+      const note = refundOk
+        ? meal + " cancelled. ₹" + refund + " will be credited (dummy)."
+        : meal + " cancelled with no refund (dummy).";
+      markCardCancelled(card, note);
+      btn.textContent = meal + " cancelled";
+    });
+  });
+
+  const dayBtn = document.getElementById("cancel-day-btn");
+  const dayMsg = document.getElementById("cancel-day-msg");
+  if (!dayBtn) return;
+
+  dayBtn.addEventListener("click", function () {
+    const refund = Number(dayBtn.dataset.refund || 0);
+    const dateLabel = dayBtn.dataset.date;
+    const prompt = refund > 0
+      ? "Cancel all meals on " + dateLabel + "? Eligible refunds: ₹" + refund + "."
+      : "Cancel all meals on " + dateLabel + " with no refund?";
+    if (!window.confirm(prompt)) return;
+
+    document.querySelectorAll(".schedule-meal-card").forEach(function (card) {
+      const btn = card.querySelector(".cancel-schedule-meal-btn");
+      if (!btn || btn.disabled) return;
+      const meal = btn.dataset.meal;
+      const mealRefund = btn.dataset.refund;
+      const refundOk = btn.dataset.refundAvailable === "true";
+      const note = refundOk
+        ? meal + " cancelled. ₹" + mealRefund + " will be credited (dummy)."
+        : meal + " cancelled with no refund (dummy).";
+      markCardCancelled(card, note);
+      btn.textContent = meal + " cancelled";
+    });
+
+    dayBtn.disabled = true;
+    dayBtn.textContent = "Day cancelled";
+    if (dayMsg) {
+      dayMsg.hidden = false;
+      dayMsg.textContent = refund > 0
+        ? "All meals cancelled. Up to ₹" + refund + " will be credited (dummy)."
+        : "All meals cancelled with no refund (dummy).";
+    }
+  });
+})();
+</script>
+{% endblock %}
