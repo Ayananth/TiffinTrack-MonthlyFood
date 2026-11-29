@@ -324,6 +324,37 @@ a {
   max-width: 46rem;
 }
 
+.tt-service-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tt-service-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--tt-line);
+  background: #fffaf7;
+  color: var(--tt-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.45rem;
+}
+
+.tt-service-badge.is-yes {
+  border-color: #b7e0c2;
+  background: #eef9f1;
+  color: #1f6b38;
+}
+
+.tt-service-badge.is-no {
+  border-color: #eadfd6;
+  background: #f7f2ee;
+  color: var(--tt-muted);
+}
+
 .tt-detail-score {
   text-align: right;
 }
