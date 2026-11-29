@@ -749,12 +749,352 @@ a {
   font-weight: 600;
 }
 
+.tt-profile-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--tt-card);
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius);
+  box-shadow: var(--tt-shadow);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.75rem;
+}
+
+.tt-profile-nav {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  background: var(--tt-card);
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius);
+  box-shadow: var(--tt-shadow);
+  padding: 0.65rem;
+  position: sticky;
+  top: 5.5rem;
+}
+
+.tt-profile-nav-link {
+  display: block;
+  white-space: nowrap;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tt-muted);
+}
+
+.tt-profile-nav-link:hover {
+  background: #fff5f5;
+  color: var(--tt-accent);
+}
+
+.tt-profile-nav-link.is-active {
+  background: var(--tt-accent);
+  color: #fff;
+}
+
+.tt-dash-card {
+  display: block;
+  height: 100%;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius);
+  background: #fffaf7;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tt-dash-card:hover {
+  border-color: var(--tt-accent);
+  transform: translateY(-2px);
+  color: inherit;
+}
+
+.tt-dash-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tt-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.tt-dash-card strong {
+  display: block;
+  font-size: 1.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.tt-dash-card small {
+  color: var(--tt-accent);
+  font-weight: 600;
+}
+
+.tt-wallet-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.tt-wallet-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.tt-wallet-stats span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--tt-muted);
+  margin-bottom: 0.2rem;
+}
+
+.tt-wallet-stats strong {
+  font-size: 1.05rem;
+}
+
+.tt-amount-in {
+  color: var(--tt-rating);
+  font-weight: 700;
+}
+
+.tt-amount-out {
+  color: var(--tt-accent);
+  font-weight: 700;
+}
+
+.tt-manage-card {
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius);
+  padding: 1.1rem;
+  background: #fffaf7;
+  margin-bottom: 1rem;
+}
+
+.tt-manage-card:last-child {
+  margin-bottom: 0;
+}
+
+.tt-manage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--tt-line);
+}
+
+.tt-manage-actions .btn-sm {
+  font-weight: 600;
+}
+
+.tt-upcoming-card {
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius);
+  padding: 1.1rem;
+  background: #fffaf7;
+}
+
+.tt-upcoming-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.tt-upcoming-title {
+  font-size: 1.2rem;
+  margin: 0 0 0.35rem;
+}
+
+.tt-upcoming-title a {
+  color: var(--tt-accent);
+}
+
+.tt-upcoming-item {
+  margin: 0;
+  color: var(--tt-muted);
+  font-size: 0.95rem;
+}
+
+.tt-upcoming-actions {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--tt-line);
+}
+
+@media (min-width: 992px) {
+  .tt-profile-nav {
+    flex-direction: column;
+    overflow-x: visible;
+    padding-bottom: 0.65rem;
+  }
+
+  .tt-profile-nav-link {
+    white-space: normal;
+  }
+}
+
+.tt-wallet-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  background: #fff5f5;
+  border: 1px solid #f3c4c8;
+  border-radius: var(--tt-radius);
+  padding: 0.7rem 0.95rem;
+}
+
+.tt-wallet-chip span {
+  font-size: 0.75rem;
+  color: var(--tt-muted);
+  font-weight: 600;
+}
+
+.tt-wallet-chip strong {
+  font-size: 1.35rem;
+  color: var(--tt-accent);
+}
+
+.tt-wallet-balance {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--tt-accent);
+  margin: 0 0 0.35rem;
+}
+
+.tt-wallet-subhead {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 1rem 0 0.65rem;
+}
+
+.tt-wallet-list {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+.tt-wallet-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--tt-line);
+  font-size: 0.875rem;
+}
+
+.tt-wallet-list li:last-child {
+  border-bottom: 0;
+}
+
+.tt-wallet-list span {
+  color: var(--tt-muted);
+}
+
+.tt-wallet-list strong {
+  color: var(--tt-rating);
+  white-space: nowrap;
+}
+
+.tt-sub-card {
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius);
+  padding: 1rem;
+  background: #fffaf7;
+  margin-bottom: 0.85rem;
+}
+
+.tt-sub-card:last-child {
+  margin-bottom: 0;
+}
+
+.tt-sub-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+  margin-bottom: 0.85rem;
+}
+
+.tt-sub-card-top h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.2rem;
+}
+
+.tt-sub-card-top h3 a {
+  color: var(--tt-accent);
+}
+
+.tt-sub-card-top p {
+  margin: 0;
+  color: var(--tt-muted);
+  font-size: 0.875rem;
+}
+
+.tt-pref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.tt-pref-card {
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius);
+  padding: 0.95rem;
+  background: #fffaf7;
+}
+
+.tt-pref-card h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.65rem;
+}
+
+.tt-pref-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tt-pref-option {
+  border: 1px solid var(--tt-line);
+  background: #fff;
+  color: var(--tt-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.45rem;
+}
+
+.tt-pref-option.is-selected {
+  border-color: var(--tt-accent);
+  background: #fff5f5;
+  color: var(--tt-accent);
+}
+
 @media (max-width: 991.98px) {
   .tt-sticky-card {
     position: static;
   }
 
   .tt-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tt-pref-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -778,5 +1118,10 @@ a {
 
   .tt-rating-row {
     grid-template-columns: 4.5rem 1fr 2rem;
+  }
+
+  .tt-wallet-chip {
+    align-items: flex-start;
+    width: 100%;
   }
 }

@@ -1,0 +1,49 @@
+{% extends "core/profile_base.html" %}
+
+{% block title %}Preferences — TiffinTrack{% endblock %}
+
+{% block profile_breadcrumb %}
+<span>/</span>
+<span>Preferences</span>
+{% endblock %}
+
+{% block profile_content %}
+<section class="tt-panel">
+    <h2>Preferences</h2>
+    <p class="tt-panel-lead">Defaults applied to new subscriptions. Display-only for now.</p>
+
+    <div class="tt-pref-grid">
+        <div class="tt-pref-card">
+            <h3>Spice level</h3>
+            <div class="tt-pref-options">
+                <span class="tt-pref-option is-selected">Mild</span>
+                <span class="tt-pref-option">Medium</span>
+                <span class="tt-pref-option">Spicy</span>
+            </div>
+        </div>
+        <div class="tt-pref-card">
+            <h3>Fulfillment</h3>
+            <div class="tt-pref-options">
+                <span class="tt-pref-option is-selected">Delivery</span>
+                <span class="tt-pref-option">Pickup</span>
+            </div>
+        </div>
+        <div class="tt-pref-card">
+            <h3>Packaging</h3>
+            <div class="tt-pref-options">
+                <span class="tt-pref-option is-selected">Reusable dabba</span>
+                <span class="tt-pref-option">Disposable</span>
+            </div>
+        </div>
+        <div class="tt-pref-card">
+            <h3>Reminders</h3>
+            <div class="tt-pref-options">
+                <span class="tt-pref-option is-selected">WhatsApp</span>
+                <span class="tt-pref-option">SMS</span>
+                <span class="tt-pref-option">Email</span>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="btn tt-subscribe-btn mt-3" disabled>Save preferences (coming soon)</button>
+</section>
+{% endblock %}

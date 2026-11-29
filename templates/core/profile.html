@@ -1,0 +1,187 @@
+{% extends "core/profile_base.html" %}
+
+{% block title %}Dashboard — TiffinTrack{% endblock %}
+
+{% block profile_content %}
+<section class="tt-panel">
+    <h2>Dashboard</h2>
+    <p class="tt-panel-lead">
+        Quick overview of your account. Wallet balance is shown above — open
+        <a href="{% url 'profile_wallet' %}">Wallet</a> for the full ledger.
+    </p>
+
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <a href="{% url 'profile_wallet' %}" class="tt-dash-card">
+                <span class="tt-dash-label">Wallet</span>
+                <strong>Transactions</strong>
+                <small>View full ledger →</small>
+            </a>
+        </div>
+        <div class="col-12 col-md-6">
+            <a href="{% url 'profile_subscriptions' %}" class="tt-dash-card">
+                <span class="tt-dash-label">Active plans</span>
+                <strong>2 subscriptions</strong>
+                <small>Manage meals &amp; renewals →</small>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="tt-panel" id="upcoming-delivery">
+    <h2>Upcoming delivery</h2>
+    <p class="tt-panel-lead">
+        Based on the current time
+        ({% if now %}{{ now|time:"g:i A" }}{% else %}now{% endif %})
+        and your active subscriptions.
+    </p>
+
+    <article class="tt-upcoming-card">
+        <div class="tt-upcoming-top">
+            <div>
+                <p class="tt-detail-kicker mb-1">{{ upcoming.when_label }} · {{ upcoming.meal }}</p>
+                <h3 class="tt-upcoming-title">
+                    <a href="{% url 'restaurant_detail' upcoming.kitchen_slug %}">{{ upcoming.kitchen }}</a>
+                </h3>
+                <p class="tt-upcoming-item">{{ upcoming.item }}</p>
+            </div>
+            <span class="tt-service-badge is-yes">{{ upcoming.fulfillment }}</span>
+        </div>
+
+        <dl class="tt-info-grid">
+            <div>
+                <dt>Plan</dt>
+                <dd>{{ upcoming.plan }}</dd>
+            </div>
+            <div>
+                <dt>Delivery window</dt>
+                <dd>{{ upcoming.window }}</dd>
+            </div>
+            <div>
+                <dt>Skip cut-off</dt>
+                <dd>{{ upcoming.cutoff_label }}</dd>
+            </div>
+            <div>
+                <dt>Refund if skipped</dt>
+                <dd>₹{{ upcoming.refund }} to wallet</dd>
+            </div>
+        </dl>
+
+        <div class="tt-upcoming-actions">
+            <button
+                type="button"
+                class="btn tt-subscribe-btn"
+                id="skip-meal-btn"
+                data-meal="{{ upcoming.meal }}"
+                data-refund="{{ upcoming.refund }}"
+            >
+                Skip this {{ upcoming.meal|lower }}
+            </button>
+            <p class="tt-picker-hint" id="skip-meal-msg" hidden></p>
+        </div>
+    </article>
+</section>
+
+<section class="tt-panel">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="mb-0">Account info</h2>
+        <a href="{% url 'profile_info' %}" class="tt-cta">View details</a>
+    </div>
+    <dl class="tt-info-grid">
+        <div>
+            <dt>Name</dt>
+            <dd>Priya Sharma</dd>
+        </div>
+        <div>
+            <dt>Phone</dt>
+            <dd>+91 98765 12121</dd>
+        </div>
+        <div>
+            <dt>Email</dt>
+            <dd>priya.sharma@example.com</dd>
+        </div>
+        <div>
+            <dt>Delivery address</dt>
+            <dd>Flat 3B, Maple Residency, Indiranagar</dd>
+        </div>
+    </dl>
+</section>
+
+<section class="tt-panel">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="mb-0">Active subscriptions</h2>
+        <a href="{% url 'profile_subscriptions' %}" class="tt-cta">Manage</a>
+    </div>
+    <article class="tt-sub-card">
+        <div class="tt-sub-card-top">
+            <div>
+                <h3><a href="{% url 'restaurant_detail' 'ammas-kitchen' %}">Amma's Kitchen</a></h3>
+                <p>Lunch + Dinner · ₹3,199 / month</p>
+            </div>
+            <span class="tt-service-badge is-yes">Active</span>
+        </div>
+    </article>
+    <article class="tt-sub-card">
+        <div class="tt-sub-card-top">
+            <div>
+                <h3><a href="{% url 'restaurant_detail' 'ammas-kitchen' %}">Amma's Kitchen</a></h3>
+                <p>Breakfast · ₹1,199 / month</p>
+            </div>
+            <span class="tt-service-badge is-yes">Active</span>
+        </div>
+    </article>
+</section>
+
+<section class="tt-panel">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="mb-0">Recent skips</h2>
+        <a href="{% url 'profile_skips' %}" class="tt-cta">Full history</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table tt-table mb-0">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Meal</th>
+                    <th>Refund</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>24 Nov 2026</td>
+                    <td>Lunch skip</td>
+                    <td>₹60</td>
+                </tr>
+                <tr>
+                    <td>18 Nov 2026</td>
+                    <td>Dinner skip</td>
+                    <td>₹55</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const btn = document.getElementById("skip-meal-btn");
+  const msg = document.getElementById("skip-meal-msg");
+  if (!btn || !msg) return;
+
+  btn.addEventListener("click", function () {
+    const meal = btn.dataset.meal;
+    const refund = btn.dataset.refund;
+    const ok = window.confirm(
+      "Skip " + meal.toLowerCase() + " and refund ₹" + refund + " to your wallet?"
+    );
+    if (!ok) return;
+    btn.disabled = true;
+    btn.textContent = meal + " skipped";
+    msg.hidden = false;
+    msg.textContent = "Skipped. ₹" + refund + " will be credited to your wallet (dummy).";
+  });
+})();
+</script>
+{% endblock %}

@@ -15,9 +15,9 @@
     <nav class="tt-nav sticky-top">
         <div class="container py-3 d-flex align-items-center justify-content-between">
             <a href="{% url 'home' %}" class="tt-brand">Tiffin<span>Track</span></a>
-            <div class="d-none d-md-flex align-items-center gap-4 small fw-semibold text-secondary">
-                <a href="#restaurants">Restaurants</a>
-                <a href="#plans">Plans</a>
+            <div class="d-flex align-items-center gap-3 gap-md-4 small fw-semibold text-secondary">
+                <a class="d-none d-md-inline" href="{% url 'home' %}#restaurants">Restaurants</a>
+                <a href="{% url 'profile' %}">Profile</a>
             </div>
         </div>
     </nav>

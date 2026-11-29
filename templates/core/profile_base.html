@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="tt-detail">
+    <div class="container">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <a href="{% url 'profile' %}">Profile</a>
+            {% block profile_breadcrumb %}{% endblock %}
+        </nav>
+
+        <header class="tt-profile-hero">
+            <div>
+                <p class="tt-detail-kicker">Your account</p>
+                <h1 class="tt-detail-title">Priya Sharma</h1>
+                <p class="tt-detail-meta">Subscriber since Aug 2026 · Indiranagar</p>
+            </div>
+            <div class="tt-wallet-chip">
+                <span>Wallet balance</span>
+                <strong>₹320</strong>
+            </div>
+        </header>
+
+        <div class="row g-4">
+            <aside class="col-12 col-lg-3">
+                <nav class="tt-profile-nav" aria-label="Profile sections">
+                    <a href="{% url 'profile' %}" class="tt-profile-nav-link{% if profile_section == 'dashboard' %} is-active{% endif %}">Dashboard</a>
+                    <a href="{% url 'profile_info' %}" class="tt-profile-nav-link{% if profile_section == 'info' %} is-active{% endif %}">Account info</a>
+                    <a href="{% url 'profile_wallet' %}" class="tt-profile-nav-link{% if profile_section == 'wallet' %} is-active{% endif %}">Wallet</a>
+                    <a href="{% url 'profile_subscriptions' %}" class="tt-profile-nav-link{% if profile_section == 'subscriptions' %} is-active{% endif %}">Subscriptions</a>
+                    <a href="{% url 'profile_skips' %}" class="tt-profile-nav-link{% if profile_section == 'skips' %} is-active{% endif %}">Skip history</a>
+                    <a href="{% url 'profile_preferences' %}" class="tt-profile-nav-link{% if profile_section == 'preferences' %} is-active{% endif %}">Preferences</a>
+                </nav>
+            </aside>
+
+            <div class="col-12 col-lg-9">
+                {% block profile_content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "core/profile_base.html" %}
+
+{% block title %}Subscriptions — TiffinTrack{% endblock %}
+
+{% block profile_breadcrumb %}
+<span>/</span>
+<span>Subscriptions</span>
+{% endblock %}
+
+{% block profile_content %}
+<section class="tt-panel">
+    <h2>Manage subscriptions</h2>
+    <p class="tt-panel-lead">Pause, change meals, or renew your monthly mess plans. Actions are dummy for now.</p>
+
+    <article class="tt-manage-card">
+        <div class="tt-sub-card-top">
+            <div>
+                <h3><a href="{% url 'restaurant_detail' 'ammas-kitchen' %}">Amma's Kitchen</a></h3>
+                <p>Lunch + Dinner combo · Pure veg mess</p>
+            </div>
+            <span class="tt-service-badge is-yes">Active</span>
+        </div>
+        <dl class="tt-info-grid">
+            <div>
+                <dt>Meals</dt>
+                <dd>Lunch, Dinner</dd>
+            </div>
+            <div>
+                <dt>Monthly price</dt>
+                <dd>₹3,199</dd>
+            </div>
+            <div>
+                <dt>Cycle</dt>
+                <dd>18 of 30 days remaining</dd>
+            </div>
+            <div>
+                <dt>Renews on</dt>
+                <dd>17 Dec 2026</dd>
+            </div>
+            <div>
+                <dt>Fulfillment</dt>
+                <dd>Home delivery · 12:00–1:30 PM / 7:00–8:30 PM</dd>
+            </div>
+            <div>
+                <dt>Skips used</dt>
+                <dd>2 of 4 free skips this month</dd>
+            </div>
+        </dl>
+        <div class="tt-manage-actions">
+            <button type="button" class="btn btn-outline-secondary btn-sm" disabled>Pause plan</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" disabled>Change meals</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" disabled>Skip tomorrow</button>
+            <button type="button" class="btn tt-subscribe-btn btn-sm" disabled>Renew early</button>
+        </div>
+    </article>
+
+    <article class="tt-manage-card">
+        <div class="tt-sub-card-top">
+            <div>
+                <h3><a href="{% url 'restaurant_detail' 'ammas-kitchen' %}">Amma's Kitchen</a></h3>
+                <p>Breakfast only</p>
+            </div>
+            <span class="tt-service-badge is-yes">Active</span>
+        </div>
+        <dl class="tt-info-grid">
+            <div>
+                <dt>Meals</dt>
+                <dd>Breakfast</dd>
+            </div>
+            <div>
+                <dt>Monthly price</dt>
+                <dd>₹1,199</dd>
+            </div>
+            <div>
+                <dt>Cycle</dt>
+                <dd>22 of 30 days remaining</dd>
+            </div>
+            <div>
+                <dt>Renews on</dt>
+                <dd>21 Dec 2026</dd>
+            </div>
+            <div>
+                <dt>Fulfillment</dt>
+                <dd>Restaurant pickup · 7:30–9:00 AM</dd>
+            </div>
+            <div>
+                <dt>Skips used</dt>
+                <dd>1 of 4 free skips this month</dd>
+            </div>
+        </dl>
+        <div class="tt-manage-actions">
+            <button type="button" class="btn btn-outline-secondary btn-sm" disabled>Pause plan</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" disabled>Change meals</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" disabled>Skip tomorrow</button>
+            <button type="button" class="btn tt-subscribe-btn btn-sm" disabled>Renew early</button>
+        </div>
+    </article>
+</section>
+{% endblock %}

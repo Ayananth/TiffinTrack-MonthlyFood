@@ -1,0 +1,50 @@
+{% extends "core/profile_base.html" %}
+
+{% block title %}Account info — TiffinTrack{% endblock %}
+
+{% block profile_breadcrumb %}
+<span>/</span>
+<span>Account info</span>
+{% endblock %}
+
+{% block profile_content %}
+<section class="tt-panel">
+    <h2>Account info</h2>
+    <p class="tt-panel-lead">Your contact and delivery details. Display-only for now.</p>
+    <dl class="tt-info-grid">
+        <div>
+            <dt>Full name</dt>
+            <dd>Priya Sharma</dd>
+        </div>
+        <div>
+            <dt>Phone</dt>
+            <dd>+91 98765 12121</dd>
+        </div>
+        <div>
+            <dt>Email</dt>
+            <dd>priya.sharma@example.com</dd>
+        </div>
+        <div>
+            <dt>Alternate phone</dt>
+            <dd>+91 98000 44556</dd>
+        </div>
+        <div>
+            <dt>Delivery address</dt>
+            <dd>Flat 3B, Maple Residency, 100 Feet Rd, Indiranagar, Bengaluru 560038</dd>
+        </div>
+        <div>
+            <dt>Landmark</dt>
+            <dd>Opposite CMH Road metro exit</dd>
+        </div>
+        <div>
+            <dt>City</dt>
+            <dd>Bengaluru</dd>
+        </div>
+        <div>
+            <dt>Pincode</dt>
+            <dd>560038</dd>
+        </div>
+    </dl>
+    <button type="button" class="btn tt-subscribe-btn mt-3" disabled>Edit details (coming soon)</button>
+</section>
+{% endblock %}
