@@ -20,6 +20,8 @@ ACTIVE_MEALS = [
         "fulfillment": "Restaurant pickup",
         "refund": 40,
         "cutoff_label": "Previous night, 9:00 PM",
+        "cutoff_previous_night": True,
+        "cancel_cutoff": None,
         "delivery_end": time(9, 0),
     },
     {
@@ -33,6 +35,8 @@ ACTIVE_MEALS = [
         "fulfillment": "Home delivery",
         "refund": 60,
         "cutoff_label": "Same day, 9:00 AM",
+        "cutoff_previous_night": False,
+        "cancel_cutoff": time(9, 0),
         "delivery_end": time(13, 30),
     },
     {
@@ -46,27 +50,42 @@ ACTIVE_MEALS = [
         "fulfillment": "Home delivery",
         "refund": 55,
         "cutoff_label": "Same day, 3:00 PM",
+        "cutoff_previous_night": False,
+        "cancel_cutoff": time(15, 0),
         "delivery_end": time(20, 30),
     },
 ]
 
 
-def _upcoming_delivery(now=None):
-    """Pick the next subscribed meal still due today, else tomorrow's first meal."""
+def _todays_deliveries(now=None):
+    """All meals due today, with delivered / cancel+refund / cancel-no-refund state."""
     now = now or timezone.now().astimezone(IST)
     current = now.time()
+    deliveries = []
 
     for meal in ACTIVE_MEALS:
-        if current < meal["delivery_end"]:
-            upcoming = dict(meal)
-            upcoming["when_label"] = "Today"
-            upcoming["can_skip"] = True
-            return upcoming
+        entry = dict(meal)
+        if current >= meal["delivery_end"]:
+            entry["status"] = "delivered"
+            entry["status_label"] = "Delivered"
+            entry["can_cancel"] = False
+            entry["refund_available"] = False
+        else:
+            entry["can_cancel"] = True
+            if meal["cutoff_previous_night"]:
+                refund_ok = False
+            else:
+                refund_ok = current < meal["cancel_cutoff"]
+            entry["refund_available"] = refund_ok
+            if refund_ok:
+                entry["status"] = "scheduled"
+                entry["status_label"] = "Scheduled"
+            else:
+                entry["status"] = "past_cutoff"
+                entry["status_label"] = "No refund available"
+        deliveries.append(entry)
 
-    upcoming = dict(ACTIVE_MEALS[0])
-    upcoming["when_label"] = "Tomorrow"
-    upcoming["can_skip"] = True
-    return upcoming
+    return deliveries
 
 
 def home(request):
@@ -84,7 +103,7 @@ def profile(request):
         "core/profile.html",
         {
             "profile_section": "dashboard",
-            "upcoming": _upcoming_delivery(now),
+            "todays_deliveries": _todays_deliveries(now),
             "now": now,
         },
     )

@@ -28,58 +28,80 @@
     </div>
 </section>
 
-<section class="tt-panel" id="upcoming-delivery">
-    <h2>Upcoming delivery</h2>
+<section class="tt-panel" id="todays-deliveries">
+    <h2>Today's deliveries</h2>
     <p class="tt-panel-lead">
-        Based on the current time
-        ({% if now %}{{ now|time:"g:i A" }}{% else %}now{% endif %})
-        and your active subscriptions.
+        All meals scheduled for today
+        ({% if now %}{{ now|date:"D, j M" }} · {{ now|time:"g:i A" }} IST{% endif %}).
+        Cancel anytime before delivery; refund applies only if you cancel before the cut-off.
     </p>
 
-    <article class="tt-upcoming-card">
+    {% for delivery in todays_deliveries %}
+    <article class="tt-upcoming-card{% if not forloop.last %} mb-3{% endif %}">
         <div class="tt-upcoming-top">
             <div>
-                <p class="tt-detail-kicker mb-1">{{ upcoming.when_label }} · {{ upcoming.meal }}</p>
+                <p class="tt-detail-kicker mb-1">{{ delivery.meal }} · {{ delivery.window }}</p>
                 <h3 class="tt-upcoming-title">
-                    <a href="{% url 'restaurant_detail' upcoming.kitchen_slug %}">{{ upcoming.kitchen }}</a>
+                    <a href="{% url 'restaurant_detail' delivery.kitchen_slug %}">{{ delivery.kitchen }}</a>
                 </h3>
-                <p class="tt-upcoming-item">{{ upcoming.item }}</p>
+                <p class="tt-upcoming-item">{{ delivery.item }}</p>
             </div>
-            <span class="tt-service-badge is-yes">{{ upcoming.fulfillment }}</span>
+            {% if delivery.status == "delivered" %}
+            <span class="tt-service-badge is-yes">Delivered</span>
+            {% elif delivery.refund_available %}
+            <span class="tt-service-badge is-yes">Refund available</span>
+            {% else %}
+            <span class="tt-service-badge is-no">No refund available</span>
+            {% endif %}
         </div>
 
         <dl class="tt-info-grid">
             <div>
                 <dt>Plan</dt>
-                <dd>{{ upcoming.plan }}</dd>
+                <dd>{{ delivery.plan }}</dd>
             </div>
             <div>
-                <dt>Delivery window</dt>
-                <dd>{{ upcoming.window }}</dd>
+                <dt>Fulfillment</dt>
+                <dd>{{ delivery.fulfillment }}</dd>
             </div>
             <div>
-                <dt>Skip cut-off</dt>
-                <dd>{{ upcoming.cutoff_label }}</dd>
+                <dt>Cancel cut-off</dt>
+                <dd>{{ delivery.cutoff_label }}</dd>
             </div>
             <div>
-                <dt>Refund if skipped</dt>
-                <dd>₹{{ upcoming.refund }} to wallet</dd>
+                <dt>Refund amount</dt>
+                <dd>
+                    {% if delivery.status == "delivered" %}
+                    —
+                    {% elif delivery.refund_available %}
+                    ₹{{ delivery.refund }} to wallet
+                    {% else %}
+                    ₹0 (cut-off passed)
+                    {% endif %}
+                </dd>
             </div>
         </dl>
 
         <div class="tt-upcoming-actions">
+            {% if delivery.status == "delivered" %}
+            <p class="tt-meal-note mb-0">This meal has already been delivered.</p>
+            {% else %}
             <button
                 type="button"
-                class="btn tt-subscribe-btn"
-                id="skip-meal-btn"
-                data-meal="{{ upcoming.meal }}"
-                data-refund="{{ upcoming.refund }}"
+                class="btn {% if delivery.refund_available %}tt-subscribe-btn{% else %}btn-outline-secondary{% endif %} cancel-meal-btn"
+                data-meal="{{ delivery.meal }}"
+                data-refund="{{ delivery.refund }}"
+                data-refund-available="{{ delivery.refund_available|yesno:'true,false' }}"
             >
-                Skip this {{ upcoming.meal|lower }}
+                Cancel {{ delivery.meal|lower }}
             </button>
-            <p class="tt-picker-hint" id="skip-meal-msg" hidden></p>
+            <p class="tt-picker-hint cancel-meal-msg" hidden></p>
+            {% endif %}
         </div>
     </article>
+    {% empty %}
+    <p class="tt-panel-lead mb-0">No deliveries scheduled for today.</p>
+    {% endfor %}
 </section>
 
 <section class="tt-panel">
@@ -166,21 +188,26 @@
 {% block scripts %}
 <script>
 (function () {
-  const btn = document.getElementById("skip-meal-btn");
-  const msg = document.getElementById("skip-meal-msg");
-  if (!btn || !msg) return;
+  document.querySelectorAll(".cancel-meal-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const meal = btn.dataset.meal;
+      const refund = btn.dataset.refund;
+      const refundOk = btn.dataset.refundAvailable === "true";
+      const prompt = refundOk
+        ? "Cancel " + meal.toLowerCase() + " and refund ₹" + refund + " to your wallet?"
+        : "Cancel " + meal.toLowerCase() + " with no refund? The cut-off has passed.";
+      if (!window.confirm(prompt)) return;
 
-  btn.addEventListener("click", function () {
-    const meal = btn.dataset.meal;
-    const refund = btn.dataset.refund;
-    const ok = window.confirm(
-      "Skip " + meal.toLowerCase() + " and refund ₹" + refund + " to your wallet?"
-    );
-    if (!ok) return;
-    btn.disabled = true;
-    btn.textContent = meal + " skipped";
-    msg.hidden = false;
-    msg.textContent = "Skipped. ₹" + refund + " will be credited to your wallet (dummy).";
+      const msg = btn.parentElement.querySelector(".cancel-meal-msg");
+      btn.disabled = true;
+      btn.textContent = meal + " cancelled";
+      if (msg) {
+        msg.hidden = false;
+        msg.textContent = refundOk
+          ? "Cancelled. ₹" + refund + " will be credited to your wallet (dummy)."
+          : "Cancelled with no refund (dummy).";
+      }
+    });
   });
 })();
 </script>
