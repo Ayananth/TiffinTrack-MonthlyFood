@@ -77,9 +77,59 @@ a {
   margin-bottom: 1.75rem;
 }
 
+.tt-next-card {
+  background: var(--tt-card);
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius);
+  box-shadow: var(--tt-shadow);
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+
+.tt-next-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+.tt-next-item {
+  color: var(--tt-muted);
+  margin: 0 0 1rem;
+}
+
+.tt-next-meta {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+}
+
+.tt-next-meta dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tt-muted);
+  margin-bottom: 0.1rem;
+}
+
+.tt-next-meta dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.tt-next-meta a {
+  color: var(--tt-accent);
+}
+
+.tt-next-actions .tt-back-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+
 .tt-search {
   display: flex;
   gap: 0.5rem;
+  width: 100%;
   max-width: 36rem;
   background: var(--tt-card);
   border: 1px solid var(--tt-line);

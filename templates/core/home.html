@@ -5,17 +5,69 @@
 {% block content %}
 <section class="tt-hero">
     <div class="container">
-        <h1 class="tt-hero-title">
-            Tiffin<span class="accent">Track</span>
-        </h1>
-        <p class="tt-hero-lead">
-            Browse kitchens near you and subscribe to monthly meals at a fixed price.
-            Home-style lunch and dinner, without the daily decision fatigue.
-        </p>
-        <form class="tt-search" action="#" method="get" role="search">
-            <input type="search" name="q" placeholder="Search by area, cuisine, or kitchen name" aria-label="Search kitchens">
-            <button type="submit" class="btn">Find kitchens</button>
-        </form>
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-12 col-lg-7">
+                <h1 class="tt-hero-title">
+                    Tiffin<span class="accent">Track</span>
+                </h1>
+                <p class="tt-hero-lead">
+                    Browse kitchens near you and subscribe to monthly meals at a fixed price.
+                    Home-style lunch and dinner, without the daily decision fatigue.
+                </p>
+                <form class="tt-search" action="#" method="get" role="search">
+                    <input type="search" name="q" placeholder="Search by area, cuisine, or kitchen name" aria-label="Search kitchens">
+                    <button type="submit" class="btn">Find kitchens</button>
+                </form>
+            </div>
+            <div class="col-12 col-lg-5">
+                {% if next_delivery %}
+                <aside class="tt-next-card" aria-label="Next delivery">
+                    <p class="tt-detail-kicker mb-1">Next delivery · {{ next_delivery.when_label }}</p>
+                    <h2 class="tt-next-title">{{ next_delivery.meal }}</h2>
+                    <p class="tt-next-item">{{ next_delivery.item }}</p>
+                    <dl class="tt-next-meta">
+                        <div>
+                            <dt>Kitchen</dt>
+                            <dd><a href="{% url 'restaurant_detail' next_delivery.kitchen_slug %}">{{ next_delivery.kitchen }}</a></dd>
+                        </div>
+                        <div>
+                            <dt>Window</dt>
+                            <dd>{{ next_delivery.window }}</dd>
+                        </div>
+                        <div>
+                            <dt>Refund if cancelled now</dt>
+                            <dd>
+                                {% if next_delivery.refund_available %}
+                                ₹{{ next_delivery.refund }} to wallet
+                                {% else %}
+                                ₹0 (cut-off passed)
+                                {% endif %}
+                            </dd>
+                        </div>
+                    </dl>
+                    {% if next_delivery.refund_available %}
+                    <span class="tt-service-badge is-yes mb-3">Refund available</span>
+                    {% else %}
+                    <span class="tt-service-badge is-no mb-3">No refund available</span>
+                    {% endif %}
+                    <div class="tt-next-actions">
+                        <button
+                            type="button"
+                            class="btn {% if next_delivery.refund_available %}tt-subscribe-btn{% else %}btn-outline-secondary{% endif %} w-100"
+                            id="home-cancel-btn"
+                            data-meal="{{ next_delivery.meal }}"
+                            data-refund="{{ next_delivery.refund }}"
+                            data-refund-available="{{ next_delivery.refund_available|yesno:'true,false' }}"
+                        >
+                            Cancel {{ next_delivery.meal|lower }}
+                        </button>
+                        <p class="tt-picker-hint" id="home-cancel-msg" hidden></p>
+                        <a href="{% url 'profile' %}" class="tt-back-link">See all of today’s meals →</a>
+                    </div>
+                </aside>
+                {% endif %}
+            </div>
+        </div>
     </div>
 </section>
 
@@ -171,4 +223,31 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const btn = document.getElementById("home-cancel-btn");
+  const msg = document.getElementById("home-cancel-msg");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    const meal = btn.dataset.meal;
+    const refund = btn.dataset.refund;
+    const refundOk = btn.dataset.refundAvailable === "true";
+    const prompt = refundOk
+      ? "Cancel " + meal.toLowerCase() + " and refund ₹" + refund + " to your wallet?"
+      : "Cancel " + meal.toLowerCase() + " with no refund? The cut-off has passed.";
+    if (!window.confirm(prompt)) return;
+    btn.disabled = true;
+    btn.textContent = meal + " cancelled";
+    if (msg) {
+      msg.hidden = false;
+      msg.textContent = refundOk
+        ? "Cancelled. ₹" + refund + " will be credited to your wallet (dummy)."
+        : "Cancelled with no refund (dummy).";
+    }
+  });
+})();
+</script>
 {% endblock %}

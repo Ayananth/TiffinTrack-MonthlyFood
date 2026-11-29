@@ -88,6 +88,23 @@ def _todays_deliveries(now=None):
     return deliveries
 
 
+def _next_delivery(now=None):
+    """Next meal still due today, or tomorrow's first meal if today is done."""
+    now = now or timezone.now().astimezone(IST)
+    for entry in _todays_deliveries(now):
+        if entry["status"] != "delivered":
+            entry = dict(entry)
+            entry["when_label"] = "Today"
+            return entry
+
+    tomorrow = (now + timedelta(days=1)).date()
+    meals, _ = _meals_for_date(tomorrow, now)
+    entry = dict(meals[0])
+    entry["when_label"] = "Tomorrow"
+    entry["status"] = "scheduled" if entry["refund_available"] else "past_cutoff"
+    return entry
+
+
 def _schedule_days(now=None, count=7):
     """Next `count` calendar days starting tomorrow (IST)."""
     now = now or timezone.now().astimezone(IST)
@@ -133,7 +150,15 @@ def _meals_for_date(delivery_date, now=None):
 
 
 def home(request):
-    return render(request, "core/home.html")
+    now = timezone.now().astimezone(IST)
+    return render(
+        request,
+        "core/home.html",
+        {
+            "next_delivery": _next_delivery(now),
+            "now": now,
+        },
+    )
 
 
 def restaurant_detail(request, slug):
