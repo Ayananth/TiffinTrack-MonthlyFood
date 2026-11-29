@@ -1,0 +1,448 @@
+{% extends "base.html" %}
+
+{% block title %}Amma's Kitchen — TiffinTrack{% endblock %}
+
+{% block content %}
+<section class="tt-detail">
+    <div class="container">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <span>Amma's Kitchen</span>
+        </nav>
+
+        <header class="tt-detail-hero">
+            <div class="tt-detail-hero-media" style="background-image: linear-gradient(135deg, #f4a261, #e76f51);"></div>
+            <div class="tt-detail-hero-body">
+                <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+                    <div>
+                        <p class="tt-detail-kicker">South Indian · Pure veg mess</p>
+                        <h1 class="tt-detail-title">Amma's Kitchen</h1>
+                        <p class="tt-detail-meta">
+                            Indiranagar, Bengaluru · 25–35 min delivery · Open Mon–Sat
+                        </p>
+                    </div>
+                    <div class="tt-detail-score">
+                        <span class="tt-rating">4.6</span>
+                        <small>128 reviews</small>
+                    </div>
+                </div>
+                <p class="tt-detail-summary">
+                    Home-style monthly tiffin like a neighbourhood mess canteen.
+                    Subscribe for breakfast, lunch, or dinner — one dish from the day's
+                    rotation is packed and delivered to you.
+                </p>
+            </div>
+        </header>
+
+        <div class="row g-4 g-xl-5">
+            <div class="col-12 col-lg-8">
+                <section class="tt-panel" id="about">
+                    <h2>Kitchen details</h2>
+                    <dl class="tt-info-grid">
+                        <div>
+                            <dt>Address</dt>
+                            <dd>14, 2nd Cross, 12th Main, Indiranagar, Bengaluru 560038</dd>
+                        </div>
+                        <div>
+                            <dt>Service area</dt>
+                            <dd>Indiranagar, Domlur, HAL, CV Raman Nagar</dd>
+                        </div>
+                        <div>
+                            <dt>Contact</dt>
+                            <dd>+91 98765 43210 · ammas.kitchen@example.com</dd>
+                        </div>
+                        <div>
+                            <dt>Subscription cycle</dt>
+                            <dd>30 delivery days · pause up to 4 days / month</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="tt-panel" id="plans">
+                    <h2>Monthly plan prices</h2>
+                    <p class="tt-panel-lead">
+                        Pick any mix of breakfast, lunch, and dinner. Single meals and
+                        combos are priced for the full month.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <article class="tt-plan-card">
+                                <h3>Breakfast</h3>
+                                <p class="tt-plan-price">₹1,199<span>/month</span></p>
+                                <ul>
+                                    <li>1 item / day from rotation</li>
+                                    <li>Delivered 7:30–9:00 AM</li>
+                                    <li>Mon–Sat</li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <article class="tt-plan-card is-featured">
+                                <p class="tt-plan-tag">Popular</p>
+                                <h3>Lunch</h3>
+                                <p class="tt-plan-price">₹1,799<span>/month</span></p>
+                                <ul>
+                                    <li>Full thali-style pack</li>
+                                    <li>Delivered 12:00–1:30 PM</li>
+                                    <li>Mon–Sat</li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <article class="tt-plan-card">
+                                <h3>Dinner</h3>
+                                <p class="tt-plan-price">₹1,699<span>/month</span></p>
+                                <ul>
+                                    <li>Light home dinner</li>
+                                    <li>Delivered 7:00–8:30 PM</li>
+                                    <li>Mon–Sat</li>
+                                </ul>
+                            </article>
+                        </div>
+                    </div>
+
+                    <h3 class="tt-combo-heading">Combo plans</h3>
+                    <div class="tt-combo-list">
+                        <div class="tt-combo">
+                            <div>
+                                <strong>Breakfast + Lunch</strong>
+                                <span>Save ₹99 vs buying separately</span>
+                            </div>
+                            <p class="tt-plan-price mb-0">₹2,899<span>/month</span></p>
+                        </div>
+                        <div class="tt-combo">
+                            <div>
+                                <strong>Breakfast + Dinner</strong>
+                                <span>Save ₹99 vs buying separately</span>
+                            </div>
+                            <p class="tt-plan-price mb-0">₹2,799<span>/month</span></p>
+                        </div>
+                        <div class="tt-combo">
+                            <div>
+                                <strong>Lunch + Dinner</strong>
+                                <span>Save ₹299 vs buying separately</span>
+                            </div>
+                            <p class="tt-plan-price mb-0">₹3,199<span>/month</span></p>
+                        </div>
+                        <div class="tt-combo is-featured">
+                            <div>
+                                <strong>Breakfast + Lunch + Dinner</strong>
+                                <span>Full day mess plan · Save ₹398</span>
+                            </div>
+                            <p class="tt-plan-price mb-0">₹4,299<span>/month</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tt-panel" id="menu">
+                    <h2>Menu rotation</h2>
+                    <p class="tt-panel-lead">
+                        Each meal has a fixed set of options. <strong>Any one</strong> from
+                        that set is prepared and delivered each day — similar to a mess
+                        canteen schedule.
+                    </p>
+
+                    <div class="tt-meal-block">
+                        <div class="tt-meal-head">
+                            <h3>Breakfast</h3>
+                            <span>₹1,199 / month</span>
+                        </div>
+                        <p class="tt-meal-note">One of the following is delivered each morning.</p>
+                        <ul class="tt-menu-list">
+                            <li>
+                                <span>Idli (3 pcs) with sambar &amp; chutney</span>
+                                <em>Mon / Wed / Fri often</em>
+                            </li>
+                            <li>
+                                <span>Masala dosa with coconut chutney</span>
+                                <em>Tue / Thu / Sat often</em>
+                            </li>
+                            <li>
+                                <span>Rava upma with pickle</span>
+                                <em>Weekly once</em>
+                            </li>
+                            <li>
+                                <span>Pongal with ghee &amp; sambar</span>
+                                <em>Weekly once</em>
+                            </li>
+                            <li>
+                                <span>Poori (2) with potato masala</span>
+                                <em>Weekend special</em>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tt-meal-block">
+                        <div class="tt-meal-head">
+                            <h3>Lunch</h3>
+                            <span>₹1,799 / month</span>
+                        </div>
+                        <p class="tt-meal-note">One complete lunch set from the rotation below.</p>
+                        <ul class="tt-menu-list">
+                            <li>
+                                <span>Sambar rice + poriyal + appalam + curd</span>
+                                <em>Classic</em>
+                            </li>
+                            <li>
+                                <span>Rasam rice + kootu + pickle + buttermilk</span>
+                                <em>Light</em>
+                            </li>
+                            <li>
+                                <span>Lemon rice + vegetable curry + chips</span>
+                                <em>Variety day</em>
+                            </li>
+                            <li>
+                                <span>Curd rice + carrot poriyal + pickle</span>
+                                <em>Cooling day</em>
+                            </li>
+                            <li>
+                                <span>Bisibelebath + boondi + salad</span>
+                                <em>Weekly once</em>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tt-meal-block">
+                        <div class="tt-meal-head">
+                            <h3>Dinner</h3>
+                            <span>₹1,699 / month</span>
+                        </div>
+                        <p class="tt-meal-note">One dinner option from the set is delivered each evening.</p>
+                        <ul class="tt-menu-list">
+                            <li>
+                                <span>Chapati (3) with mixed vegetable curry</span>
+                                <em>Staple</em>
+                            </li>
+                            <li>
+                                <span>Chapati with dal tadka &amp; salad</span>
+                                <em>Protein day</em>
+                            </li>
+                            <li>
+                                <span>Vegetable khichdi with raita</span>
+                                <em>Light</em>
+                            </li>
+                            <li>
+                                <span>Tomato rice with roast potato</span>
+                                <em>Variety day</em>
+                            </li>
+                            <li>
+                                <span>Phulka (3) with paneer gravy</span>
+                                <em>Weekly once</em>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="tt-panel" id="cancellation">
+                    <h2>Cancellation &amp; skip rules</h2>
+                    <p class="tt-panel-lead">
+                        Mark a skip before the cut-off so the kitchen can adjust the day's batch.
+                    </p>
+                    <div class="table-responsive">
+                        <table class="table tt-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Meal</th>
+                                    <th>Cancel / skip before</th>
+                                    <th>Same-day skip</th>
+                                    <th>Credit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Breakfast</td>
+                                    <td>Previous night, 9:00 PM</td>
+                                    <td>Not allowed after cut-off</td>
+                                    <td>1 day added to plan</td>
+                                </tr>
+                                <tr>
+                                    <td>Lunch</td>
+                                    <td>Same day, 9:00 AM</td>
+                                    <td>Allowed until 9:00 AM</td>
+                                    <td>1 day added to plan</td>
+                                </tr>
+                                <tr>
+                                    <td>Dinner</td>
+                                    <td>Same day, 3:00 PM</td>
+                                    <td>Allowed until 3:00 PM</td>
+                                    <td>1 day added to plan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="tt-notes mt-3">
+                        <li>Up to 4 skip days per month are free. Extra skips are non-refundable.</li>
+                        <li>Full plan cancellation needs 3 days' notice; unused days after notice are refunded as wallet credit.</li>
+                        <li>Festival / kitchen holiday days are auto-skipped and extended.</li>
+                    </ul>
+                </section>
+
+                <section class="tt-panel" id="rules">
+                    <h2>Subscription rules</h2>
+                    <ul class="tt-rules">
+                        <li>Meals are packed in reusable dabbas; return the previous day's boxes with the next delivery.</li>
+                        <li>Menu choice for a specific day cannot be requested — the kitchen decides from the rotation.</li>
+                        <li>Delivery partner waits up to 5 minutes; missed handoffs count as delivered.</li>
+                        <li>Oil / spice level is medium home-style. Mild preference can be noted once at signup.</li>
+                        <li>Sunday is a kitchen holiday unless you add the optional Sunday booster.</li>
+                    </ul>
+                </section>
+
+                <section class="tt-panel" id="reviews">
+                    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+                        <div>
+                            <h2 class="mb-1">Reviews &amp; ratings</h2>
+                            <p class="tt-panel-lead mb-0">What subscribers say about this mess.</p>
+                        </div>
+                        <div class="tt-detail-score">
+                            <span class="tt-rating">4.6</span>
+                            <small>based on 128 reviews</small>
+                        </div>
+                    </div>
+
+                    <div class="tt-rating-bars mb-4">
+                        <div class="tt-rating-row"><span>Taste</span><div class="tt-bar"><i style="width: 92%"></i></div><em>4.7</em></div>
+                        <div class="tt-rating-row"><span>Packaging</span><div class="tt-bar"><i style="width: 88%"></i></div><em>4.5</em></div>
+                        <div class="tt-rating-row"><span>Punctuality</span><div class="tt-bar"><i style="width: 84%"></i></div><em>4.4</em></div>
+                        <div class="tt-rating-row"><span>Value</span><div class="tt-bar"><i style="width: 90%"></i></div><em>4.6</em></div>
+                    </div>
+
+                    <article class="tt-review">
+                        <div class="tt-review-top">
+                            <strong>Priya S.</strong>
+                            <span class="tt-rating">5.0</span>
+                        </div>
+                        <p>Feels exactly like a college mess — simple, consistent, and filling. Lunch rasam rice days are my favourite.</p>
+                        <time datetime="2026-11-12">12 Nov 2026 · Lunch subscriber · 3 months</time>
+                    </article>
+                    <article class="tt-review">
+                        <div class="tt-review-top">
+                            <strong>Rahul M.</strong>
+                            <span class="tt-rating">4.5</span>
+                        </div>
+                        <p>Breakfast idli is soft and arrives before 8:30 almost every day. Skip cut-off is strict, so set a reminder.</p>
+                        <time datetime="2026-11-02">2 Nov 2026 · Breakfast + Dinner · 2 months</time>
+                    </article>
+                    <article class="tt-review">
+                        <div class="tt-review-top">
+                            <strong>Ananya K.</strong>
+                            <span class="tt-rating">4.0</span>
+                        </div>
+                        <p>Good value for a monthly plan. Wish they published the next-day dish the previous evening, but quality is solid.</p>
+                        <time datetime="2026-10-21">21 Oct 2026 · Lunch + Dinner · 5 months</time>
+                    </article>
+                </section>
+            </div>
+
+            <aside class="col-12 col-lg-4">
+                <div class="tt-sticky-card" id="meal-builder">
+                    <h2>Start a monthly plan</h2>
+                    <p>Select any combination of meals. Price updates instantly.</p>
+
+                    <fieldset class="tt-meal-picker">
+                        <legend class="tt-select-label">Choose meals</legend>
+                        <label class="tt-meal-option">
+                            <input type="checkbox" name="meals" value="breakfast" data-price="1199">
+                            <span>
+                                <strong>Breakfast</strong>
+                                <small>₹1,199 / month</small>
+                            </span>
+                        </label>
+                        <label class="tt-meal-option">
+                            <input type="checkbox" name="meals" value="lunch" data-price="1799" checked>
+                            <span>
+                                <strong>Lunch</strong>
+                                <small>₹1,799 / month</small>
+                            </span>
+                        </label>
+                        <label class="tt-meal-option">
+                            <input type="checkbox" name="meals" value="dinner" data-price="1699">
+                            <span>
+                                <strong>Dinner</strong>
+                                <small>₹1,699 / month</small>
+                            </span>
+                        </label>
+                    </fieldset>
+
+                    <div class="tt-selected-summary">
+                        <span id="selected-meals-label">Lunch</span>
+                        <p class="tt-plan-price mb-0" id="selected-meals-price">₹1,799<span>/month</span></p>
+                    </div>
+
+                    <ul class="tt-sticky-points">
+                        <li>30 delivery days</li>
+                        <li>4 free skips / month</li>
+                        <li>Reusable dabba included</li>
+                        <li>Combo discounts applied automatically</li>
+                    </ul>
+                    <button type="button" class="btn tt-subscribe-btn w-100" id="subscribe-btn">Subscribe</button>
+                    <p class="tt-picker-hint" id="meal-picker-hint" hidden>Select at least one meal to continue.</p>
+                    <a href="{% url 'home' %}" class="tt-back-link">← Back to kitchens</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const prices = {
+    breakfast: 1199,
+    lunch: 1799,
+    dinner: 1699,
+  };
+
+  // Combo totals (already discounted)
+  const combos = {
+    "breakfast": 1199,
+    "lunch": 1799,
+    "dinner": 1699,
+    "breakfast+lunch": 2899,
+    "breakfast+dinner": 2799,
+    "lunch+dinner": 3199,
+    "breakfast+lunch+dinner": 4299,
+  };
+
+  const labels = {
+    breakfast: "Breakfast",
+    lunch: "Lunch",
+    dinner: "Dinner",
+  };
+
+  const checks = document.querySelectorAll('#meal-builder input[name="meals"]');
+  const labelEl = document.getElementById("selected-meals-label");
+  const priceEl = document.getElementById("selected-meals-price");
+  const hintEl = document.getElementById("meal-picker-hint");
+  const btn = document.getElementById("subscribe-btn");
+
+  function formatINR(amount) {
+    return "₹" + amount.toLocaleString("en-IN");
+  }
+
+  function update() {
+    const selected = [...checks].filter((c) => c.checked).map((c) => c.value);
+    const key = selected.join("+");
+
+    if (!selected.length) {
+      labelEl.textContent = "No meals selected";
+      priceEl.innerHTML = "₹0<span>/month</span>";
+      hintEl.hidden = false;
+      btn.disabled = true;
+      return;
+    }
+
+    hintEl.hidden = true;
+    btn.disabled = false;
+    labelEl.textContent = selected.map((m) => labels[m]).join(" + ");
+    const total = combos[key] ?? selected.reduce((sum, m) => sum + prices[m], 0);
+    priceEl.innerHTML = formatINR(total) + "<span>/month</span>";
+  }
+
+  checks.forEach((c) => c.addEventListener("change", update));
+  update();
+})();
+</script>
+{% endblock %}
